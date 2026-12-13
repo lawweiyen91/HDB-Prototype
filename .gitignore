@@ -1,0 +1,16 @@
+# Local SQLite database (contains personal shortlist/notes)
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db

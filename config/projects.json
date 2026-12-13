@@ -1,0 +1,242 @@
+{
+  "projects": {
+    "woodgrove_acres": {
+      "id": "woodgrove_acres",
+      "name": "Woodgrove Acres",
+      "town": "Woodlands",
+      "launch": "June 2026 BTO",
+      "classification": "Standard",
+      "est_wait": "Est. 42 months wait",
+      "brochure_url": "https://assets.hdb.gov.sg/residential/buying-a-flat/finding-a-flat/sales-brochure/26JUNBTO_pdf_selection/woodgrove_acres.pdf",
+      "site_plan_asset": "/assets/woodgrove_siteplan.png",
+      "flat_types": {
+        "4-Room": {
+          "label": "4-Room Flat",
+          "enabled": true,
+          "adapter": "google_sheet_html",
+          "url": "https://docs.google.com/spreadsheets/d/1yf-t5v1of8IyO3FvwORXH532pDuDoEi9tOPH41anhCs/htmlview/sheet?headers=true&gid=0",
+          "brochure_total": 162,
+          "note": ""
+        },
+        "5-Room": {
+          "label": "5-Room Flat",
+          "enabled": true,
+          "adapter": "google_sheet_html",
+          "url": "https://docs.google.com/spreadsheets/d/1kEpwEAL877EdrvMt2_6GVoTa9gYv5VgmsLMf3cQSZFM/htmlview/sheet?headers=true&gid=1548492678",
+          "brochure_total": 257,
+          "note": ""
+        },
+        "2-Room Flexi": {
+          "label": "2-Room Flexi",
+          "enabled": false,
+          "adapter": null,
+          "url": null,
+          "brochure_total": 157,
+          "note": "No crowdsourced sheet linked yet"
+        },
+        "3-Room": {
+          "label": "3-Room Flat",
+          "enabled": false,
+          "adapter": null,
+          "url": null,
+          "brochure_total": 80,
+          "note": "No crowdsourced sheet linked yet"
+        }
+      },
+      "blocks_meta": {
+        "446A": {
+          "storeys": "17 storeys",
+          "short_label": "17F",
+          "anchor_short": "Woodgrove Ave · Drop-Off & Pavilion",
+          "landmarks": "Along Woodgrove Ave · Directly beside Drop-Off Porch & Precinct Pavilion · Short walk to Future Bus Shelter",
+          "facings": {
+            "5-Room": [
+              { "stacks": "659, 661", "detail": "Face NW toward Woodgrove Ave & Woodgrove Condo" },
+              { "stacks": "651, 653", "detail": "Face SE toward Drop-Off Porch & Precinct Pavilion" }
+            ],
+            "4-Room": [
+              { "stacks": "663", "detail": "Faces NW toward Woodgrove Ave & Bus Shelter" },
+              { "stacks": "665, 667", "detail": "Face SE toward Inner Courtyard & Playground" }
+            ]
+          }
+        },
+        "446B": {
+          "storeys": "17 storeys",
+          "short_label": "17F",
+          "anchor_short": "Quiet Mid-Precinct · Linkway to MSCP",
+          "landmarks": "Mid-precinct quiet zone · Beside Playground & Adult Fitness · Sheltered linkway to Car Park & Preschool",
+          "facings": {
+            "5-Room": [
+              { "stacks": "689", "detail": "Faces NE toward Inner Courtyard & Adult Fitness" },
+              { "stacks": "695", "detail": "Faces SE toward Playground & MSCP linkway" }
+            ],
+            "4-Room": [
+              { "stacks": "677", "detail": "Faces NW toward Woodgrove Close & Future Medical Site" },
+              { "stacks": "693", "detail": "Faces SE toward Playground & MSCP linkway" }
+            ]
+          }
+        },
+        "447A": {
+          "storeys": "19 storeys (Tallest)",
+          "short_label": "19F",
+          "anchor_short": "Next to Future Bus Shelter · 19F",
+          "landmarks": "Along Woodgrove Ave · Directly beside Future Bus Shelter, Future Amenities & Drop-Off Porch",
+          "facings": {
+            "5-Room": [
+              { "stacks": "707, 709", "detail": "Face NW toward Woodgrove Ave & Woodgrove Condo" },
+              { "stacks": "715, 717", "detail": "Face SE toward Inner Courtyard" }
+            ],
+            "4-Room": [
+              { "stacks": "705", "detail": "Faces NW toward Woodgrove Ave & Future Bus Shelter" },
+              { "stacks": "701, 703", "detail": "Face SW toward Future Amenities & Elderly Fitness" }
+            ]
+          }
+        },
+        "447B": {
+          "storeys": "18 / 15 storeys",
+          "short_label": "18/15F",
+          "anchor_short": "Overlooks Park, Playgrounds & MSCP",
+          "landmarks": "Central-East · Overlooks Playgrounds & MSCP Roof Garden · Closest sale block to Preschool, Future Park & SLE",
+          "facings": {
+            "5-Room": [
+              { "stacks": "719, 721", "detail": "18F wing · Face SE toward Inner Courtyard" },
+              { "stacks": "729, 741", "detail": "15F wing · Inner courtyard & east-facing" },
+              { "stacks": "735, 737", "detail": "15F wing · Face East toward Public Housing (U/C) & Park" }
+            ],
+            "4-Room": [
+              { "stacks": "723", "detail": "18F wing · Faces NW toward Inner Courtyard & Fitness" },
+              { "stacks": "731", "detail": "15F wing · Faces NW/NE toward Public Housing (U/C)" }
+            ]
+          }
+        }
+      },
+      "block_layouts": {
+        "446A": {
+          "max_floor": 17,
+          "edge_labels": {
+            "nw": "↖ Woodgrove Ave / Condo",
+            "se": "↘ Drop-Off Porch & Courtyard"
+          },
+          "corridors": [
+            { "gx": 0.0, "gy": 1.45, "w": 10.6, "d": 0.6 }
+          ],
+          "utilities": [
+            { "kind": "stair", "label": "STAIR", "gx": 5.1, "gy": 0.1, "w": 0.7, "d": 1.2 },
+            { "kind": "stair", "label": "STAIR", "gx": 7.9, "gy": 0.1, "w": 0.7, "d": 1.2 },
+            { "kind": "chute", "label": "CHUTE", "gx": 0.2, "gy": 2.2, "w": 0.85, "d": 0.85 },
+            { "kind": "stair", "label": "STAIR", "gx": 1.15, "gy": 2.2, "w": 0.75, "d": 0.85 },
+            { "kind": "lift", "label": "3× LIFT", "gx": 2.1, "gy": 2.2, "w": 1.45, "d": 0.85 }
+          ],
+          "stacks": [
+            { "stack": "655", "flat_type": "2-Room Flexi", "gx": 0.0, "gy": 0.0, "w": 1.3, "d": 1.3, "max_floor": 17 },
+            { "stack": "657", "flat_type": "3-Room", "gx": 1.4, "gy": 0.0, "w": 1.5, "d": 1.3, "max_floor": 17 },
+            { "stack": "659", "flat_type": "5-Room", "gx": 3.1, "gy": 0.0, "w": 1.9, "d": 1.3, "max_floor": 17 },
+            { "stack": "661", "flat_type": "5-Room", "gx": 5.9, "gy": 0.0, "w": 1.9, "d": 1.3, "max_floor": 17 },
+            { "stack": "663", "flat_type": "4-Room", "gx": 8.7, "gy": 0.0, "w": 1.8, "d": 1.3, "max_floor": 17 },
+            { "stack": "653", "flat_type": "5-Room", "gx": 0.2, "gy": 3.25, "w": 1.8, "d": 1.3, "max_floor": 17 },
+            { "stack": "651", "flat_type": "5-Room", "gx": 2.15, "gy": 3.25, "w": 1.8, "d": 1.3, "max_floor": 17 },
+            { "stack": "671", "flat_type": "Rental", "gx": 4.3, "gy": 2.2, "w": 1.1, "d": 1.25, "max_floor": 17 },
+            { "stack": "669", "flat_type": "Rental", "gx": 5.5, "gy": 2.2, "w": 1.1, "d": 1.25, "max_floor": 17 },
+            { "stack": "667", "flat_type": "4-Room", "gx": 6.9, "gy": 2.2, "w": 1.7, "d": 1.3, "max_floor": 17 },
+            { "stack": "665", "flat_type": "4-Room", "gx": 8.75, "gy": 2.2, "w": 1.7, "d": 1.3, "max_floor": 17 }
+          ]
+        },
+        "446B": {
+          "max_floor": 17,
+          "edge_labels": {
+            "nw": "↖ Drop-Off & Fitness",
+            "se": "↘ Playground & MSCP Linkway"
+          },
+          "corridors": [
+            { "gx": 0.0, "gy": 1.45, "w": 12.0, "d": 0.6 }
+          ],
+          "utilities": [
+            { "kind": "stair", "label": "STAIR", "gx": 1.55, "gy": 2.2, "w": 0.7, "d": 1.1 },
+            { "kind": "chute", "label": "CHUTE", "gx": 3.7, "gy": 2.2, "w": 0.85, "d": 1.1 },
+            { "kind": "lift", "label": "3× LIFT", "gx": 4.7, "gy": 2.2, "w": 1.45, "d": 1.1 },
+            { "kind": "stair", "label": "STAIR", "gx": 6.3, "gy": 2.2, "w": 0.75, "d": 1.1 },
+            { "kind": "stair", "label": "STAIR", "gx": 9.35, "gy": 2.2, "w": 0.75, "d": 1.2 }
+          ],
+          "stacks": [
+            { "stack": "677", "flat_type": "4-Room", "gx": 0.0, "gy": 0.0, "w": 1.7, "d": 1.3, "max_floor": 17 },
+            { "stack": "679", "flat_type": "2-Room Flexi", "gx": 1.85, "gy": 0.0, "w": 1.15, "d": 1.25, "max_floor": 17 },
+            { "stack": "681", "flat_type": "2-Room Flexi", "gx": 3.1, "gy": 0.0, "w": 1.15, "d": 1.25, "max_floor": 17 },
+            { "stack": "683", "flat_type": "Rental", "gx": 4.35, "gy": 0.0, "w": 1.1, "d": 1.25, "max_floor": 17 },
+            { "stack": "685", "flat_type": "2-Room Flexi", "gx": 5.8, "gy": 0.0, "w": 1.15, "d": 1.25, "max_floor": 17 },
+            { "stack": "687", "flat_type": "2-Room Flexi", "gx": 7.05, "gy": 0.0, "w": 1.15, "d": 1.25, "max_floor": 17 },
+            { "stack": "689", "flat_type": "5-Room", "gx": 8.4, "gy": 0.0, "w": 1.9, "d": 1.3, "max_floor": 17 },
+            { "stack": "691", "flat_type": "3-Room", "gx": 10.45, "gy": 0.0, "w": 1.5, "d": 1.3, "max_floor": 17 },
+            { "stack": "675", "flat_type": "2-Room Flexi", "gx": 0.3, "gy": 2.2, "w": 1.15, "d": 1.25, "max_floor": 17 },
+            { "stack": "673", "flat_type": "2-Room Flexi", "gx": 2.35, "gy": 2.2, "w": 1.15, "d": 1.25, "max_floor": 17 },
+            { "stack": "695", "flat_type": "5-Room", "gx": 7.3, "gy": 2.2, "w": 1.9, "d": 1.3, "max_floor": 17 },
+            { "stack": "693", "flat_type": "4-Room", "gx": 10.25, "gy": 2.2, "w": 1.75, "d": 1.3, "max_floor": 17 }
+          ]
+        },
+        "447A": {
+          "max_floor": 19,
+          "edge_labels": {
+            "nw": "↖ Woodgrove Ave / Bus Shelter",
+            "se": "↘ Future Amenities & Courtyard"
+          },
+          "corridors": [
+            { "gx": 0.0, "gy": 1.45, "w": 12.2, "d": 0.6 }
+          ],
+          "utilities": [
+            { "kind": "stair", "label": "STAIR", "gx": 1.85, "gy": 0.1, "w": 0.75, "d": 1.2 },
+            { "kind": "stair", "label": "STAIR", "gx": 4.8, "gy": 0.1, "w": 0.75, "d": 1.2 },
+            { "kind": "lift", "label": "3× LIFT", "gx": 5.6, "gy": 2.2, "w": 1.2, "d": 1.1 },
+            { "kind": "chute", "label": "CHUTE", "gx": 6.9, "gy": 2.2, "w": 0.75, "d": 1.1 },
+            { "kind": "stair", "label": "STAIR", "gx": 7.75, "gy": 2.2, "w": 0.75, "d": 1.1 }
+          ],
+          "stacks": [
+            { "stack": "705", "flat_type": "4-Room", "gx": 0.0, "gy": 0.0, "w": 1.7, "d": 1.3, "max_floor": 19 },
+            { "stack": "707", "flat_type": "5-Room", "gx": 2.75, "gy": 0.0, "w": 1.9, "d": 1.3, "max_floor": 19 },
+            { "stack": "709", "flat_type": "5-Room", "gx": 5.7, "gy": 0.0, "w": 1.9, "d": 1.3, "max_floor": 19 },
+            { "stack": "711", "flat_type": "2-Room Flexi", "gx": 7.8, "gy": 0.0, "w": 1.2, "d": 1.25, "max_floor": 19 },
+            { "stack": "713", "flat_type": "3-Room", "gx": 9.15, "gy": 0.0, "w": 1.5, "d": 1.3, "max_floor": 19 },
+            { "stack": "703", "flat_type": "4-Room", "gx": 0.0, "gy": 2.2, "w": 1.6, "d": 1.3, "max_floor": 19 },
+            { "stack": "701", "flat_type": "4-Room", "gx": 1.7, "gy": 2.2, "w": 1.6, "d": 1.3, "max_floor": 19 },
+            { "stack": "699", "flat_type": "Rental", "gx": 3.45, "gy": 2.2, "w": 0.95, "d": 1.2, "max_floor": 19 },
+            { "stack": "697", "flat_type": "Rental", "gx": 4.5, "gy": 2.2, "w": 0.95, "d": 1.2, "max_floor": 19 },
+            { "stack": "717", "flat_type": "5-Room", "gx": 8.65, "gy": 2.2, "w": 1.75, "d": 1.3, "max_floor": 19 },
+            { "stack": "715", "flat_type": "5-Room", "gx": 10.5, "gy": 2.2, "w": 1.75, "d": 1.3, "max_floor": 19 }
+          ]
+        },
+        "447B": {
+          "max_floor": 18,
+          "edge_labels": {
+            "nw": "↖ Drop-Off & Inner Courtyard",
+            "se": "↘ Playgrounds & MSCP Roof Garden",
+            "east": "↗ Public Housing (U/C)"
+          },
+          "corridors": [
+            { "gx": 0.0, "gy": 1.45, "w": 11.2, "d": 0.6 },
+            { "gx": 10.6, "gy": 2.05, "w": 0.6, "d": 5.4 }
+          ],
+          "utilities": [
+            { "kind": "stair", "label": "STAIR", "gx": 1.85, "gy": 0.1, "w": 0.75, "d": 1.2 },
+            { "kind": "chute", "label": "CHUTE", "gx": 5.65, "gy": 0.2, "w": 0.8, "d": 1.0 },
+            { "kind": "stair", "label": "STAIR", "gx": 10.45, "gy": 0.1, "w": 0.75, "d": 1.2 },
+            { "kind": "lift", "label": "3× LIFT", "gx": 4.0, "gy": 2.2, "w": 1.35, "d": 1.15 },
+            { "kind": "stair", "label": "STAIR", "gx": 5.45, "gy": 2.2, "w": 0.75, "d": 1.15 },
+            { "kind": "stair", "label": "STAIR", "gx": 11.4, "gy": 4.65, "w": 1.1, "d": 0.75 }
+          ],
+          "stacks": [
+            { "stack": "723", "flat_type": "4-Room", "gx": 0.0, "gy": 0.0, "w": 1.7, "d": 1.3, "max_floor": 18 },
+            { "stack": "725", "flat_type": "2-Room Flexi", "gx": 2.75, "gy": 0.0, "w": 1.2, "d": 1.25, "max_floor": 18 },
+            { "stack": "727", "flat_type": "3-Room", "gx": 4.05, "gy": 0.0, "w": 1.45, "d": 1.3, "max_floor": 18 },
+            { "stack": "729", "flat_type": "5-Room", "gx": 6.65, "gy": 0.0, "w": 1.85, "d": 1.3, "max_floor": 15 },
+            { "stack": "731", "flat_type": "4-Room", "gx": 8.65, "gy": 0.0, "w": 1.65, "d": 1.3, "max_floor": 15 },
+            { "stack": "721", "flat_type": "5-Room", "gx": 0.0, "gy": 2.2, "w": 1.85, "d": 1.3, "max_floor": 18 },
+            { "stack": "719", "flat_type": "5-Room", "gx": 1.95, "gy": 2.2, "w": 1.85, "d": 1.3, "max_floor": 18 },
+            { "stack": "741", "flat_type": "5-Room", "gx": 6.45, "gy": 2.2, "w": 1.9, "d": 1.3, "max_floor": 15 },
+            { "stack": "733", "flat_type": "2-Room Flexi", "gx": 11.4, "gy": 1.45, "w": 1.3, "d": 1.15, "max_floor": 15 },
+            { "stack": "735", "flat_type": "5-Room", "gx": 11.4, "gy": 2.75, "w": 1.35, "d": 1.8, "max_floor": 15 },
+            { "stack": "737", "flat_type": "5-Room", "gx": 11.4, "gy": 5.5, "w": 1.35, "d": 1.8, "max_floor": 15 },
+            { "stack": "739", "flat_type": "3-Room", "gx": 9.0, "gy": 5.6, "w": 1.45, "d": 1.5, "max_floor": 15 }
+          ]
+        }
+      }
+    }
+  }
+}
