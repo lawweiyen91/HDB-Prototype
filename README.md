@@ -4,7 +4,7 @@ A simple, calm local web app for tracking crowdsourced HDB BTO unit availability
 
 ## Quick Start
 
-1. Open a terminal in `d:\HDB Prototype` and run:
+1. Open a terminal in the project root folder and run:
    ```powershell
    python app.py
    ```

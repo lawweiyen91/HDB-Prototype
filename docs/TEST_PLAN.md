@@ -7,7 +7,7 @@ As you try each scenario below, note anything that feels confusing, crowded, or 
 ---
 
 ## Before You Start
-1. Open a terminal in `d:\HDB Prototype` and run:
+1. Open a terminal in the project root folder and run:
    ```powershell
    python app.py
    ```
