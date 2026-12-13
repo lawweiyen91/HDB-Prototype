@@ -37,21 +37,13 @@ All your ranked shortlists, notes, alert rules, sync snapshots, and settings are
 
 ## Deploying to Free Cloud Hosting
 
-### Option A: Hugging Face Spaces (Docker)
-1. Create a new Space with **Space SDK: Docker** (Blank).
-2. Push this folder (or connect/upload it) and ensure the Space's `README.md` includes the frontmatter header:
-   ```yaml
-   ---
-   title: Woodgrove Acres BTO Tracker
-   sdk: docker
-   app_port: 7860
-   ---
-   ```
-3. The included [`Dockerfile`](Dockerfile) binds `0.0.0.0:$PORT` (`7860` by default) and runs as non-root `uid 1000`.
+### Option A: GitHub Pages (Recommended — Static Browser Demo)
+- Live static demo URL (once enabled): `https://lawweiyen91.github.io/HDB-Prototype/`
+- Included workflow [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) deploys the `static/` directory automatically on push.
+- In browser-only static mode (`static/demo_adapter.js`), the tracker loads a bundled Woodgrove Acres snapshot (`static/demo_snapshot.json`) and persists your shortlist, notes, custom rules, and simulated taken-unit events in `localStorage`. Run `python app.py` locally for live Google Sheets sync and SQLite persistence.
 
-### Option B: Render (Free Web Service)
-1. Connect your GitHub repository in Render.
-2. **Build Command:** `pip install -r requirements.txt`
-3. **Start Command:** `python app.py --host 0.0.0.0`
+### Option B: Render or Docker (Full Python + Live Sync)
+- **Render:** Connect your GitHub repo with build command `pip install -r requirements.txt` and start command `python app.py --host 0.0.0.0`.
+- **Docker:** Use the included [`Dockerfile`](Dockerfile), which binds `0.0.0.0:$PORT`.
 
 *(Note: Free-tier containers use ephemeral storage, so local SQLite shortlists reset on restart/redeploy, while live Google Sheet availability automatically re-syncs on startup.)*

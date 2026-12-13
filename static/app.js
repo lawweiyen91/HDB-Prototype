@@ -69,22 +69,41 @@ const appState = {
   newRuleBlock: "447A",
   newRuleFloor: "HIGH",
   lastSeenEventId: 0,
-  noteTimers: {}
+  noteTimers: {},
+  useDemoAdapter: false
 };
 
 // =========================================================================
 // API & NOTIFICATION HELPERS
 // =========================================================================
 async function api(path, options = {}) {
-  const res = await fetch(path, {
-    headers: { "Content-Type": "application/json" },
-    ...options
-  });
-  const data = await res.json();
-  if (!res.ok) {
-    throw new Error(data.error || `Request failed (${res.status})`);
+  if (appState.useDemoAdapter || window.location.protocol === "file:") {
+    appState.useDemoAdapter = true;
+    return window.DemoAdapter.handle(path, options);
   }
-  return data;
+  const relPath = String(path || "").replace(/^\/+/, "");
+  try {
+    const res = await fetch(relPath, {
+      headers: { "Content-Type": "application/json" },
+      ...options
+    });
+    const contentType = res.headers.get("content-type") || "";
+    if ((res.status === 404 || res.status === 405 || !contentType.includes("application/json")) && window.DemoAdapter) {
+      appState.useDemoAdapter = true;
+      return window.DemoAdapter.handle(path, options);
+    }
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || `Request failed (${res.status})`);
+    }
+    return data;
+  } catch (err) {
+    if (window.DemoAdapter && (err instanceof TypeError || err instanceof SyntaxError)) {
+      appState.useDemoAdapter = true;
+      return window.DemoAdapter.handle(path, options);
+    }
+    throw err;
+  }
 }
 
 function escapeHtml(str) {
@@ -325,6 +344,12 @@ async function syncNow() {
     const sr = res.sync_result;
     if (!sr.ok) {
       showToast("Sync Failed", sr.error || "Could not reach Google Sheet.", "error");
+    } else if (sr.static_demo) {
+      showToast(
+        "Static Demo Snapshot",
+        "Showing bundled Woodgrove Acres snapshot. Run 'python app.py' locally for live Google Sheets sync.",
+        "primary"
+      );
     } else if (sr.triggered_alerts && sr.triggered_alerts.length > 0) {
       sr.triggered_alerts.forEach(a => fireBrowserAlert(a));
     } else if (sr.newly_taken && sr.newly_taken.length > 0) {
@@ -511,7 +536,8 @@ function setSitePlanZoom(nextZoom, anchorXRatio = 0.5, anchorYRatio = 0.5) {
 function openSitePlanModal() {
   closeModal();
   sitePlanZoom = 1.0;
-  const asset = appState.tracker?.project?.site_plan_asset || "/assets/woodgrove_siteplan.png";
+  const rawAsset = appState.tracker?.project?.site_plan_asset || "assets/woodgrove_siteplan.png";
+  const asset = rawAsset.replace(/^\/+/, "");
   const brochure = appState.tracker?.project?.brochure_url || "#";
   document.getElementById("modal-root").innerHTML = `
     <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
@@ -1722,7 +1748,7 @@ function renderOverviewTab() {
         <div class="row-between">
           <div>
             <h2 class="h2-title">My Ranked Shortlist</h2>
-            <p class="sub-text">${escapeHtml(appState.tracker.flat_type.id)} list · Saved locally in SQLite</p>
+            <p class="sub-text">${escapeHtml(appState.tracker.flat_type.id)} list · ${appState.useDemoAdapter ? "Saved locally in browser" : "Saved locally in SQLite"}</p>
           </div>
           <span class="pill soft-muted">${shortlist.length} units</span>
         </div>
@@ -1996,7 +2022,7 @@ function renderTrackerScreen() {
             <button type="button" class="btn btn-sm" onclick="openPickerScreen()">Switch Flat Type</button>
           </div>
           <p class="sub-text">
-            Crowdsourced Sheet (unverified) · Sheet updated ${escapeHtml(snap.sheet_updated_at || "unknown")} · ${syncLabel} · Last synced ${escapeHtml(formatLocalTime(snap.synced_at))}
+            ${appState.useDemoAdapter ? "Static Demo Snapshot (localStorage) · " : ""}Crowdsourced Sheet (unverified) · Sheet updated ${escapeHtml(snap.sheet_updated_at || "unknown")} · ${syncLabel} · Last synced ${escapeHtml(formatLocalTime(snap.synced_at))}
           </p>
         </div>
 
